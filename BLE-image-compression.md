@@ -22,10 +22,10 @@ In the current Web image upload this is done like this:
 			sendCommand(hexToBytes(currentpart)).then(() => {			
 			sendIMGpart();
 			})
-		}else{	
+		} else {	
 			console.log('Last Part: '+ imgArray);
-            sendCommand(hexToBytes("01")).then(() => {
-            console.log('Update was send');
+                        sendCommand(hexToBytes("01")).then(() => {
+                        console.log('Update was send');
 			})
 		}
 		}
