@@ -7,3 +7,29 @@ After compression : 2303 Jan 21 09:56 122x250.z
 ```
 
 miniz compression test from a 122x250 bitmap image (About 45% size reduction)
+
+### Analysis of how are the image commands sent
+
+In the current Web image upload this is done like this:
+
+```javascript
+	function sendIMGpart(){
+		if(imgArray.length > 0){
+			let currentpart = "03"+ imgArray.substring(0, 38);
+			imgArray = imgArray.substring(38);
+			setStatus('Current part: '+ uploadPart++);
+			console.log('Curr Part: '+ currentpart);
+			sendCommand(hexToBytes(currentpart)).then(() => {			
+			sendIMGpart();
+			})
+		}else{	
+			console.log('Last Part: '+ imgArray);
+            sendCommand(hexToBytes("01")).then(() => {
+            console.log('Update was send');
+			})
+		}
+		}
+```
+
+It's sending a 0x03 command followed by 38 full bytes of the image array. 
+When it arrives to the end is sending a 0x01 that is the "Push buffer to display" command.
