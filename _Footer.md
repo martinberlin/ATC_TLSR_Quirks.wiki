@@ -1,0 +1,1 @@
+ATC_TLSR_Quirks WiKi v 1.0 | Put together by https://cale.es screen manager that supports Hanshow 250x122 smart label
