@@ -7,3 +7,8 @@ This Firmware that was put together by [atc1441](https://github.com/atc1441) mig
 * Starts BLE in the MCU ([Original Firmware](https://www.hanshow.com/esl_solution.html) is only NFC)
 * Accepts over the air (OTA) updates from BLE (Amazing feature that has already CRC tests to ensure the right bytes come)
 * Is fully working accepting BLE image pushes and consuming between 0.02 and 0.03 Ma in my measurements
+
+This fork is just my personal try to learn more and add features or wishes that I want to test and it does not necessarily follows the original repository Roadmap. 
+Some ideas that I will try to implement: 
+
+1. [BLE-image-compression](BLE-image-compression)
