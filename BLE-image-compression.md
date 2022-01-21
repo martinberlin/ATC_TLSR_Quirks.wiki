@@ -17,7 +17,7 @@ In the current Web image upload this is done like this:
 		if(imgArray.length > 0){
 			let currentpart = "03"+ imgArray.substring(0, 38);
 			imgArray = imgArray.substring(38);
-			setStatus('Current part: '+ uploadPart++);
+
 			console.log('Curr Part: '+ currentpart);
 			sendCommand(hexToBytes(currentpart)).then(() => {			
 			sendIMGpart();
