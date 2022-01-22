@@ -34,6 +34,11 @@ In the current Web image upload this is done like this:
 It's sending a 0x03 command followed by 38 full bytes of the image array. 
 When it arrives to the end is sending a 0x01 that is the "Push buffer to display" command.
 
+### LZF deflate (success)
+
+LZF compression is working both on the small ESL tag and also in the CALE.es backend:
+[Twitter thread](https://twitter.com/martinfasani/status/1484963069830873094)
+
 ### Failed tries
 
 https://github.com/martinberlin/ATC_TLSR_Quirks/tree/failed/miniz Miniz was a failed implementation probably embedded in too much German white wine.
