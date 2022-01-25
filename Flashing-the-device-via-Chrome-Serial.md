@@ -2,9 +2,12 @@ Required connections
 
 ![Hanshow wiring](https://github.com/martinberlin/ATC_TLSR_Quirks/blob/main/USB_UART_Flashing_connection.jpg?raw=true)
 
+```
+USB -> ESL tag PCB
 3v3 -> VCC
 TX  -> RX
 RTS -> NRST
+```
 
 Flashing the device is quite straight-forward. Needs an CH340 USB to Serial connected to your PC and you just need to use [WebSerial Firmware flasher Tool](https://atc1441.github.io/ATC_TLSR_Paper_UART_Flasher.html)
 RX -> TX is needed only if you want to use Serial debuggging. Same as with ESP32's it sends Serial with a baudrate of 155200.
