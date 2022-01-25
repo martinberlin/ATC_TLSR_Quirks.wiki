@@ -3,7 +3,7 @@ Required connections
 ![Hanshow wiring](https://github.com/martinberlin/ATC_TLSR_Quirks/blob/main/USB_UART_Flashing_connection.jpg?raw=true)
 
 ```
-USB -> ESL tag PCB
+USB || ESL tag PCB
 3v3 -> VCC
 TX  -> RX
 RTS -> NRST
