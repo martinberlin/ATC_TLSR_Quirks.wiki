@@ -16,3 +16,11 @@ RX -> TX is needed only if you want to use Serial debuggging. Same as with ESP32
 ## Putting it together
 
 After successful flashing, and provided BLE OTA also works, you can put back together the batteries if you desolder the serial cables. But be warned that the hacked Firmware consumes about 0.03 mA per hour so the battery won't last for 5 years like Hanshow announces, but much less (Cannot predict but at least 8 to 9x times shorter, since originally consumes 0.003 mA)
+
+## Notes about BLE image sending
+
+There is now 3 possibilities to send an image, using 0x03 command followed by buffer (Check the [Chrome BLE send javascript part](https://atc1441.github.io/ATC_TLSR_Paper_Image_Upload.html)) and then depending on the payload:
+
+**0x01** Push raw 1bit per pixel buffer to the display (No compression) 
+**0x04** CCITT G4 Tiff decompression. Make test image with image-magick: convert <input> -compress group4 file.tif
+**0x05** LZF deflate has less compression ratio for text but is good to reduce up to 2x dithered images (Implemented on Cale.es)
