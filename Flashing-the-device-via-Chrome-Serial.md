@@ -25,7 +25,9 @@ After successful flashing, and provided BLE OTA also works, you can put back tog
 There is now 3 possibilities to send an image, using 0x03 command followed by buffer (Check the [Chrome BLE send javascript part](https://atc1441.github.io/ATC_TLSR_Paper_Image_Upload.html)) and then depending on the payload:
 
 **0x01** Push raw 1bit per pixel buffer to the display (No compression) 
+
 **0x04** CCITT G4 Tiff decompression. Make test image with image-magick: convert <input> -compress group4 file.tif
+
 **0x05** LZF deflate has less compression ratio for text but is good to reduce up to 2x dithered images (Implemented on Cale.es)
 
 On another note, be aware that if you are paired with device A to the ESL tag, you won't see it from device B. As far as I tested this works only sending with one device at a time. But the same happens with most Bluetooth devices I guess.
